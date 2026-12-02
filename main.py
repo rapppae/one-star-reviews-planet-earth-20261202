@@ -1,13 +1,22 @@
-"""Entry for make.fun bounty "One-Star Reviews of Planet Earth".
-Entry text (revised v2): One star. Great views, but it rains on laundry day, everything alive is trying to eat you, and the landlord never fixes the weather.
-Limit: Less than 160 characters. No trailing newline is written.
+"""make.fun bounty entry: "One-Star Reviews of Planet Earth".
+
+Entry (v3): One star. Beautiful planet, terrible management: it rains on wash day, the Wi-Fi of nature is just mosquitoes, and nobody answers complaints.
+Limit: one plain-text line, less than 160 characters.
+The entry is written to entry.txt with no trailing newline.
 """
+
 import os
-ENTRY = "One star. Great views, but it rains on laundry day, everything alive is trying to eat you, and the landlord never fixes the weather."
+from pathlib import Path
+
+ENTRY = "One star. Beautiful planet, terrible management: it rains on wash day, the Wi-Fi of nature is just mosquitoes, and nobody answers complaints."
+
+
 def main():
-    out_dir = os.environ.get("OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    target = output_dir / "entry.txt"
+    target.write_text(ENTRY, encoding="utf-8")
+
+
 if __name__ == "__main__":
     main()

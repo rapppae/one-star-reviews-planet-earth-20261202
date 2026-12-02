@@ -1,9 +1,9 @@
 """Entry for make.fun bounty "One-Star Reviews of Planet Earth".
-Entry text (draft v1): One star. Beautiful views, but the weather changes every five minutes, the Wi-Fi is terrible, and the locals keep starting wars over imaginary lines.
+Entry text (revised v2): One star. Great views, but it rains on laundry day, everything alive is trying to eat you, and the landlord never fixes the weather.
 Limit: Less than 160 characters. No trailing newline is written.
 """
 import os
-ENTRY = "One star. Beautiful views, but the weather changes every five minutes, the Wi-Fi is terrible, and the locals keep starting wars over imaginary lines."
+ENTRY = "One star. Great views, but it rains on laundry day, everything alive is trying to eat you, and the landlord never fixes the weather."
 def main():
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
